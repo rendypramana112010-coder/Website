@@ -4,7 +4,305 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RendyMotorShop - Toko Motor Online Terpercaya</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+
+        {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        header {
+            background-color: #1a1a1a;
+            color: #fff;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff4757;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ff4757;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            background-color: #ff4757;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ff6b81;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .product-info .price {
+            color: #ff4757;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .product-info p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .buy-btn:hover {
+            background-color: #ff4757;
+        }
+
+        .about-box {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        .about-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .about-textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .about-textarea:focus {
+            outline: none;
+            border-color: #ff4757;
+        }
+
+        .contact-card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+        }
+
+        .contact-card p {
+            color: #555;
+            margin-bottom: 18px;
+        }
+
+        .chat-box {
+            display: none;
+            max-width: 520px;
+            margin: 24px auto 0;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .chat-box:target {
+            display: block;
+        }
+
+        .chat-header {
+            background: #1a1a1a;
+            color: white;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-close {
+            color: #ff6b81;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .chat-messages {
+            padding: 16px;
+            background: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .msg {
+            max-width: 82%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            line-height: 1.4;
+        }
+
+        .msg-admin {
+            background: #e9ecef;
+            color: #222;
+            align-self: flex-start;
+        }
+
+        .msg-customer {
+            background: #ff4757;
+            color: white;
+            align-self: flex-end;
+        }
+
+        .chat-form {
+            display: flex;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: none;
+            padding: 12px 14px;
+            font-size: 0.95rem;
+        }
+
+        .chat-input:focus {
+            outline: none;
+        }
+
+        .chat-send {
+            background: #1a1a1a;
+            color: white;
+            border: none;
+            padding: 0 18px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .chat-send:hover {
+            background: #ff4757;
+        }
+
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
 </head>
 <body>
 
@@ -15,7 +313,7 @@
                 <li><a href="#">Beranda</a></li>
                 <li><a href="#katalog">Katalog</a></li>
                 <li><a href="#tentang-kami">Tentang Kami</a></li>
-                <li><a href="#kontak" id="nav-chat-btn">Kontak</a></li>
+                <li><a href="#kontak">Kontak</a></li>
             </ul>
         </nav>
     </header>
@@ -31,119 +329,73 @@
         <div class="product-grid">
 
             <div class="product-card">
-                <img src="images (3).jpeg" alt="Kawasaki Ninja ZX-25R">
+                <img src="images (3).jpeg" alt="Motor Sport">
                 <div class="product-info">
-                    <h3>Kawasaki Ninja ZX-25R</h3>
-                    <div class="price">Rp 35.000.000</div>
+                    <h3>Kawasaki ZX-25R</h3>
+                    <div class="price">Rp111.100.000</div>
                     <p>Motor sport berperforma tinggi dengan desain aerodinamis dan mesin bertenaga.</p>
-                    <a href="#" class="buy-btn">Beli Sekarang</a>
+                    <a href="#chat-panel" class="buy-btn">Beli Sekarang</a>
                 </div>
             </div>
 
             <div class="product-card">
-                <img src="Aerox Alpha Turbo.jpg" alt="Aerox Alpha Turbo">
+                <img src="Aerox Alpha Turbo.jpg" alt="Motor Matic">
                 <div class="product-info">
-                    <h3>Aerox Alpha Turbo</h3>
-                    <div class="price">Rp40.200.000</div>
+                    <h3>Yamaha Aerox Alpha Turbo</h3>
+                    <div class="price">Rp 28.500.000</div>
                     <p>Skuter matic modern yang nyaman untuk perkotaan dengan bagasi luas.</p>
-                    <a href="#" class="buy-btn">Beli Sekarang</a>
+                    <a href="#chat-panel" class="buy-btn">Beli Sekarang</a>
                 </div>
             </div>
 
             <div class="product-card">
-                <img src="Yamaha MX King 150.jpg" alt="Yamaha MX King 150">
+                <img src="Yamaha MX King 150.jpg" alt="Motor Cruiser">
                 <div class="product-info">
                     <h3>Yamaha MX King 150</h3>
-                    <div class="price">Rp29.900.000</div>
+                    <div class="price">Rp 55.000.000</div>
                     <p>Tampil gaya dan klasik di jalanan dengan kenyamanan berkendara jarak jauh.</p>
-                    <a href="#" class="buy-btn">Beli Sekarang</a>
+                    <a href="#chat-panel" class="buy-btn">Beli Sekarang</a>
                 </div>
             </div>
 
         </div>
     </div>
 
-    <section class="container about-section" id="tentang-kami">
+    <section class="container" id="tentang-kami">
         <h2 class="section-title">Tentang Kami</h2>
         <div class="about-box">
-            <label for="about-editor" class="about-label">tentang kami:</label>
-            <textarea id="about-editor" class="about-textarea" rows="5" placeholder="Ceritakan profil showroom, layanan kredit, garansi, atau alamat cabang Anda di sini...">MotoShop adalah showroom sepeda motor terpercaya yang menyediakan unit baru dan berkualitas dengan proses transparan, garansi resmi, serta dukungan konsultasi pembelian tunai maupun kredit.</textarea>
-            <div class="about-actions">
-                <button type="button" class="btn" id="save-about-btn">Simpan Tentang Kami</button>
-                <span id="about-status" class="about-status"></span>
-            </div>
-            <div class="about-preview">
-                <h3>Ringkasan Tampil</h3>
-                <p id="about-display">RendyMotorShop adalah showroom sepeda motor terpercaya yang menyediakan unit baru dan berkualitas dengan proses transparan, garansi resmi, serta dukungan konsultasi pembelian tunai maupun kredit.</p>
-            </div>
+            <label for="about-text" class="about-label">Isi atau ubah teks Tentang Kami langsung di kotak ini:</label>
+            <textarea id="about-text" class="about-textarea" rows="5">MotoShop adalah showroom sepeda motor terpercaya yang menyediakan unit baru dan berkualitas dengan proses transparan, garansi resmi, serta dukungan konsultasi pembelian tunai maupun kredit.</textarea>
         </div>
     </section>
 
-    <section class="container contact-section" id="kontak">
-        <h2 class="section-title">Kontak & Chat Langsung</h2>
+    <section class="container" id="kontak">
+        <h2 class="section-title">Kontak Kami</h2>
         <div class="contact-card">
-            <p>Ada pertanyaan soal unit, stok, atau simulasi cicilan? Mulai chat langsung dengan tim RendyMotorShop.</p>
-            <button type="button" class="btn" id="open-chat-btn">Buka Chat Kontak</button>
+            <p>Hubungi tim MotoShop untuk cek stok, simulasi kredit, atau pemesanan motor.</p>
+            <a href="#chat-panel" class="btn">Buka Chat Kontak</a>
+
+            <div class="chat-box" id="chat-panel">
+                <div class="chat-header">
+                    <strong>Chat Kontak MotoShop</strong>
+                    <a href="#kontak" class="chat-close">Tutup</a>
+                </div>
+                <div class="chat-messages">
+                    <div class="msg msg-admin">Halo! Ada yang bisa kami bantu terkait motor di MotoShop?</div>
+                    <div class="msg msg-customer">Permisi, apakah Aerox Alpha Turbo ready stok?</div>
+                    <div class="msg msg-admin">Ready stok. Silakan tulis pertanyaan atau nomor kontak Anda di bawah.</div>
+                </div>
+                <form class="chat-form" action="#chat-panel" method="get">
+                    <input type="text" name="pesan" class="chat-input" placeholder="Tulis pesan ke kontak kami..." required>
+                    <button type="submit" class="chat-send">Kirim</button>
+                </form>
+            </div>
         </div>
     </section>
-
-    <button type="button" class="chat-fab" id="chat-fab" aria-label="Buka Chat">Chat</button>
-
-    <aside class="chat-widget" id="chat-widget" aria-label="Jendela Chat MotoShop">
-        <div class="chat-header">
-            <div>
-                <strong>Chat RendyMotorShop</strong>
-                <span class="chat-subtitle">Balas cepat • Online</span>
-            </div>
-            <button type="button" class="chat-close" id="chat-close" aria-label="Tutup Chat">&times;</button>
-        </div>
-        <div class="chat-messages" id="chat-messages">
-            <div class="msg msg-bot">Halo! Selamat datang di RendyMotorShop. Silakan ketik pesan atau tanyakan model motor yang Anda cari.</div>
-        </div>
-        <form class="chat-form" id="chat-form">
-            <input type="text" id="chat-input" class="chat-input" placeholder="Ketik pesan ke kontak kami..." autocomplete="off" required>
-            <button type="submit" class="chat-send">Kirim</button>
-        </form>
-    </aside>
 
     <footer>
         <p>&copy; 2026 RendyMotorShop. Hak Cipta Dilindungi.</p>
     </footer>
 
-    <script>
-
-        const aboutEditor = document.getElementById('about-editor');
-        const saveAboutBtn = document.getElementById('save-about-btn');
-        const aboutDisplay = document.getElementById('about-display');
-        const aboutStatus = document.getElementById('about-status');
-
-        const savedAbout = localStorage.getItem('motoshop_about');
-        if (savedAbout) {
-            aboutEditor.value = savedAbout;
-            aboutDisplay.textContent = savedAbout;
-        }
-
-        saveAboutBtn.addEventListener('click', () => {
-            const text = aboutEditor.value.trim() || 'Belum ada deskripsi tentang kami.';
-            aboutDisplay.textContent = text;
-            localStorage.setItem('motoshop_about', text);
-            aboutStatus.textContent = 'Tersimpan!';
-            setTimeout(() => {
-                aboutStatus.textContent = '';
-            }, 2000);
-        });
-        
-        const chatWidget = document.getElementById('chat-widget');
-        const chatFab = document.getElementById('chat-fab');
-        const openChatBtn = document.getElementById('open-chat-btn');
-        const navChatBtn = document.getElementById('nav-chat-btn');
-        const chatClose = document.getElementById('chat-close');
-        const chatForm = document.getElementById('chat-form');
-        const chatInput = document.getElementById('chat-input');
-        const chatMessages = document.getElementById('chat-messages');
-
-        function openChat() {
-            chatWidget.classList.add('open');
-            chatInput.focus();
-        }
-
+</body>
+</html>
